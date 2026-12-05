@@ -1,34 +1,3 @@
-const MIN_DURATION = 0.07;
-const DURATION_RANGE = 0.12;
-const MIN_GAP = 0.004;
-const GAP_RANGE = 0.024;
-const OPENING_STROKES = 5;
-const OPENING_DURATION_MULTIPLIER = 1.5;
-const OPENING_GAP_MULTIPLIER = 1.6;
-
-function jitterStrokes() {
-  const strokes = document.querySelectorAll(".signature .stroke");
-  if (!strokes.length) return;
-
-  let cursor = parseFloat(
-    strokes[0]?.style.animationDelay.replace("s", "") || "0"
-  );
-
-  strokes.forEach((stroke, i) => {
-    const opening = i < OPENING_STROKES;
-    const duration =
-      (MIN_DURATION + Math.random() * DURATION_RANGE) *
-      (opening ? OPENING_DURATION_MULTIPLIER : 1);
-    const gap =
-      (MIN_GAP + Math.random() * GAP_RANGE) *
-      (opening ? OPENING_GAP_MULTIPLIER : 1);
-    cursor += gap;
-    stroke.style.animationDuration = `${duration.toFixed(3)}s`;
-    stroke.style.animationDelay = `${cursor.toFixed(3)}s`;
-    cursor += duration * 0.55;
-  });
-}
-
 function initEmailCopy() {
   document.querySelectorAll(".email-copy").forEach((btn) => {
     const hint = btn.parentElement?.querySelector(".copy-hint");
@@ -143,7 +112,6 @@ function initEntries() {
 }
 
 function init() {
-  jitterStrokes();
   initEmailCopy();
   initEntries();
 }
