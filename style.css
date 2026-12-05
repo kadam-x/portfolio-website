@@ -439,13 +439,6 @@ section:last-child {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .signature .pen {
-    animation: none;
-    stroke-dashoffset: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
   .entry-collapse > .entry-body,
   .entry-chevron,
   .insight-toggle::after {
